@@ -25,6 +25,33 @@ TAGLINE = "> building models that see, and apps that explain them"
 
 PROJECTS = [
     {
+        "file": "card_patchvesselnet.svg",
+        "icon": "eye",
+        "title": "PatchVesselNet",
+        "text": "Where in the retina is the disease? A vessel-aware patch network that turns "
+                "fundus photos into diabetic-retinopathy heatmaps. Paper + project page.",
+        "tags": ["PyTorch", "Medical imaging", "Paper"],
+        "lang": "Jupyter",
+    },
+    {
+        "file": "card_arabic_asr.svg",
+        "icon": "wave",
+        "title": "arabic-asr",
+        "text": "Arabic speech to text, trained from scratch on 107K clips. CNN + BiLSTM + CTC "
+                "with beam search and a character LM, down to 41.7% test WER.",
+        "tags": ["PyTorch", "CTC", "librosa"],
+        "lang": "Python",
+    },
+    {
+        "file": "card_mini_gpt.svg",
+        "icon": "code",
+        "title": "mini-gpt-codegen",
+        "text": "A 5M-parameter GPT written from scratch: its own BPE tokenizer, causal "
+                "attention and training loop, learning to write Python from English.",
+        "tags": ["Transformer", "BPE", "from scratch"],
+        "lang": "Jupyter",
+    },
+    {
         "file": "card_signsense.svg",
         "icon": "octagon",
         "title": "SignSense",
@@ -55,7 +82,8 @@ PROJECTS = [
         "file": "card_ecommerce.svg",
         "icon": "bag",
         "title": "e-commerce",
-        "text": "An e-commerce database project written in T-SQL for Microsoft SQL Server.",
+        "text": "An online shop's back end in SQL Server: customers, products, orders "
+                "and order items with soft deletes, plus the site's front-end.",
         "tags": ["SQL Server", "T-SQL", "Databases"],
         "lang": "TSQL",
     },
@@ -63,6 +91,7 @@ PROJECTS = [
 
 STACK = [
     ("machine learning", ["PyTorch", "PyTorch Geometric", "torchvision", "scikit-learn", "NumPy", "Matplotlib"]),
+    ("vision · audio · nlp", ["OpenCV", "scikit-image", "librosa", "tokenizers", "HF datasets"]),
     ("apps", ["Flask", "Tkinter", "HTML / CSS", "JavaScript"]),
     ("data", ["SQL Server", "T-SQL", "Jupyter"]),
     ("tools", ["Git", "GitHub", "Docker", "pytest"]),
@@ -198,6 +227,15 @@ ICONS = {
             '<path d="M22 10c-5-4-12-4-18-2v26c6-2 13-2 18 2c5-4 12-4 18-2V8c-6-2-13-2-18 2z"/><path d="M22 10v26"/></g>',
     "bag": '<g fill="none" stroke="{c}" stroke-width="2.3" stroke-linejoin="round">'
            '<path d="M7 14h30l-2.5 24H9.5z"/><path d="M15 18v-6a7 7 0 0 1 14 0v6"/></g>',
+    "eye": '<path d="M3 21c5-9 12-13 19-13s14 4 19 13c-5 9-12 13-19 13S8 30 3 21z" fill="none" stroke="{c}" '
+           'stroke-width="2.3" stroke-linejoin="round"/>'
+           '<circle cx="22" cy="21" r="7.5" fill="none" stroke="{c}" stroke-width="2.3"/><circle cx="22" cy="21" r="3" fill="{c}"/>',
+    "wave": '<g stroke="{c}" stroke-width="2.6" stroke-linecap="round">'
+            '<line x1="5" y1="17" x2="5" y2="25"/><line x1="11" y1="11" x2="11" y2="31"/><line x1="17" y1="6" x2="17" y2="36"/>'
+            '<line x1="23" y1="13" x2="23" y2="29"/><line x1="29" y1="8" x2="29" y2="34"/><line x1="35" y1="15" x2="35" y2="27"/>'
+            '<line x1="41" y1="19" x2="41" y2="23"/></g>',
+    "code": '<g fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="3" y="5" width="38" height="32" rx="5"/><path d="M12 16l-5 5 5 5M32 16l5 5-5 5M25 13l-6 16"/></g>',
 }
 
 
