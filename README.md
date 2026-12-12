@@ -1,0 +1,54 @@
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="NADA, AI engineering student: building models that see, and apps that explain them">
+</p>
+
+<br>
+
+<img src="assets/title_about.svg" width="100%" alt="01 about">
+
+I'm an AI engineering student who likes taking a model all the way: from a messy dataset to an honest evaluation, then into an app people can actually use. Lately that has meant computer vision and graph neural networks.
+
+```python
+class Nada:
+    role        = "AI engineering student"
+    focus       = ["computer vision", "deep learning", "graph ML"]
+    building    = "SignSense: traffic signs, recognised and explained"
+    learning    = ["git & GitHub, properly", "shipping models, not only training them"]
+    ask_me_about = ["CNNs", "Grad-CAM", "why the Random Forest won"]
+```
+
+<br>
+
+<img src="assets/title_projects.svg" width="100%" alt="02 projects">
+
+<p align="center">
+  <a href="https://github.com/nadda2005/SignSense"><img src="assets/card_signsense.svg" width="49%" alt="SignSense"></a>
+  <a href="https://github.com/nadda2005/elliptic-fraud-gnn"><img src="assets/card_elliptic.svg" width="49%" alt="elliptic-fraud-gnn"></a>
+  <a href="https://github.com/nadda2005/library"><img src="assets/card_library.svg" width="49%" alt="library"></a>
+  <a href="https://github.com/nadda2005/e-commerce"><img src="assets/card_ecommerce.svg" width="49%" alt="e-commerce"></a>
+</p>
+
+<br>
+
+<img src="assets/title_stack.svg" width="100%" alt="03 stack">
+
+<p align="center">
+  <img src="assets/stack.svg" width="100%" alt="PyTorch, PyTorch Geometric, torchvision, scikit-learn, NumPy, Matplotlib, Flask, Tkinter, HTML/CSS, JavaScript, SQL Server, T-SQL, Jupyter, Git, GitHub, Docker, pytest">
+</p>
+
+<br>
+
+<img src="assets/title_activity.svg" width="100%" alt="04 activity">
+
+<p align="center">
+  <img src="assets/activity.svg" width="100%" alt="Repositories, contributions over the last year, streak and top languages">
+</p>
+
+<!--
+  Links: add your LinkedIn / email here when you want them on the profile, e.g.
+  <p align="center"><a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a></p>
+-->
+
+<p align="center">
+  <img src="assets/footer.svg" width="100%" alt="thanks for stopping by">
+</p>
