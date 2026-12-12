@@ -40,14 +40,6 @@ class Nada:
   <img src="assets/stack.svg" width="100%" alt="PyTorch, PyTorch Geometric, torchvision, scikit-learn, NumPy, Matplotlib, OpenCV, scikit-image, librosa, tokenizers, HuggingFace datasets, Flask, Tkinter, HTML/CSS, JavaScript, SQL Server, T-SQL, Jupyter, Git, GitHub, Docker, pytest">
 </p>
 
-<br>
-
-<img src="assets/title_activity.svg" width="100%" alt="04 activity">
-
-<p align="center">
-  <img src="assets/activity.svg" width="100%" alt="Repositories, contributions over the last year, streak and top languages">
-</p>
-
 <!--
   Links: add your LinkedIn / email here when you want them on the profile, e.g.
   <p align="center"><a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a></p>

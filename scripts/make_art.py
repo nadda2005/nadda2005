@@ -97,7 +97,7 @@ STACK = [
     ("tools", ["Git", "GitHub", "Docker", "pytest"]),
 ]
 
-SECTIONS = [("01", "about"), ("02", "projects"), ("03", "stack"), ("04", "activity")]
+SECTIONS = [("01", "about"), ("02", "projects"), ("03", "stack")]
 
 GLOW = ('<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">'
         '<feGaussianBlur stdDeviation="3" result="b"/>'
