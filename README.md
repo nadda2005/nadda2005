@@ -11,9 +11,9 @@ I'm an AI engineering student who likes taking a model all the way: from a messy
 ```python
 class Nada:
     role        = "AI engineering student"
-    focus       = ["computer vision", "medical imaging", "speech", "graph ML"]
+    focus       = ["computer vision", "medical imaging", "speech", "optimization", "graph ML"]
     building    = "PatchVesselNet: showing where the retina is sick"
-    papers      = ["PatchVesselNet (2026, co-author)"]
+    papers      = ["PatchVesselNet (co-author)", "ASGF (co-author)"]
     learning    = ["git & GitHub, properly", "shipping models, not only training them"]
     ask_me_about = ["CNNs", "CTC loss", "why the Random Forest won"]
 ```
@@ -24,6 +24,7 @@ class Nada:
 
 <p align="center">
   <a href="https://github.com/nadda2005/-PatchVesselNet"><img src="assets/card_patchvesselnet.svg" width="49%" alt="PatchVesselNet"></a>
+  <a href="https://github.com/nadda2005/asgf"><img src="assets/card_asgf.svg" width="49%" alt="asgf"></a>
   <a href="https://github.com/nadda2005/SignSense"><img src="assets/card_signsense.svg" width="49%" alt="SignSense"></a>
   <a href="https://github.com/nadda2005/arabic-asr-Arabic-speech-recognition-"><img src="assets/card_arabic_asr.svg" width="49%" alt="arabic-asr"></a>
   <a href="https://github.com/nadda2005/elliptic-fraud-gnn"><img src="assets/card_elliptic.svg" width="49%" alt="elliptic-fraud-gnn"></a>

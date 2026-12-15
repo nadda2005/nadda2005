@@ -34,6 +34,15 @@ PROJECTS = [
         "lang": "Jupyter",
     },
     {
+        "file": "card_asgf.svg",
+        "icon": "field",
+        "title": "asgf",
+        "text": "An optimizer that keeps neural networks inside their constraints while they "
+                "train. 57x lower constraint violation than Adam over 10 seeds. Paper + code.",
+        "tags": ["PyTorch", "Optimization", "Paper"],
+        "lang": "Python",
+    },
+    {
         "file": "card_arabic_asr.svg",
         "icon": "wave",
         "title": "arabic-asr",
@@ -234,6 +243,10 @@ ICONS = {
             '<line x1="5" y1="17" x2="5" y2="25"/><line x1="11" y1="11" x2="11" y2="31"/><line x1="17" y1="6" x2="17" y2="36"/>'
             '<line x1="23" y1="13" x2="23" y2="29"/><line x1="29" y1="8" x2="29" y2="34"/><line x1="35" y1="15" x2="35" y2="27"/>'
             '<line x1="41" y1="19" x2="41" y2="23"/></g>',
+    "field": '<g fill="none" stroke="{c}" stroke-width="2.3" stroke-linecap="round">'
+             '<path d="M4 36C14 34 20 26 24 18S34 6 40 5"/><path d="M4 28C12 27 16 21 19 15S27 5 32 4" opacity=".55"/>'
+             '<path d="M12 38C21 37 27 31 31 24S38 13 42 12" opacity=".55"/></g>'
+             '<circle cx="24" cy="18" r="3.4" fill="{c}"/>',
     "code": '<g fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
             '<rect x="3" y="5" width="38" height="32" rx="5"/><path d="M12 16l-5 5 5 5M32 16l5 5-5 5M25 13l-6 16"/></g>',
 }
