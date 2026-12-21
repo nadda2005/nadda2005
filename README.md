@@ -25,6 +25,8 @@ class Nada:
 <p align="center">
   <a href="https://github.com/nadda2005/-PatchVesselNet"><img src="assets/card_patchvesselnet.svg" width="49%" alt="PatchVesselNet"></a>
   <a href="https://github.com/nadda2005/asgf"><img src="assets/card_asgf.svg" width="49%" alt="asgf"></a>
+  <a href="https://github.com/nadda2005/fedkg-maint"><img src="assets/card_fedkg.svg" width="49%" alt="fedkg-maint"></a>
+  <a href="https://github.com/nadda2005/smart-dice-board"><img src="assets/card_dice.svg" width="49%" alt="smart-dice-board"></a>
   <a href="https://github.com/nadda2005/SignSense"><img src="assets/card_signsense.svg" width="49%" alt="SignSense"></a>
   <a href="https://github.com/nadda2005/arabic-asr-Arabic-speech-recognition-"><img src="assets/card_arabic_asr.svg" width="49%" alt="arabic-asr"></a>
   <a href="https://github.com/nadda2005/elliptic-fraud-gnn"><img src="assets/card_elliptic.svg" width="49%" alt="elliptic-fraud-gnn"></a>

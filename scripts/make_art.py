@@ -43,6 +43,24 @@ PROJECTS = [
         "lang": "Python",
     },
     {
+        "file": "card_fedkg.svg",
+        "icon": "fed",
+        "title": "fedkg-maint",
+        "text": "Factories train one maintenance model without sharing raw data: federated "
+                "learning, DP-SGD, local knowledge graphs and a DAP-Mamba RUL model.",
+        "tags": ["Federated", "Mamba", "Streamlit"],
+        "lang": "Python",
+    },
+    {
+        "file": "card_dice.svg",
+        "icon": "dice",
+        "title": "smart-dice-board",
+        "text": "A 3D snakes-and-ladders game whose robot learned to play. Q-Learning, "
+                "SARSA, DQN, PPO and A2C compared, and trained live in the browser.",
+        "tags": ["RL", "Gymnasium", "three.js"],
+        "lang": "JavaScript",
+    },
+    {
         "file": "card_arabic_asr.svg",
         "icon": "wave",
         "title": "arabic-asr",
@@ -249,6 +267,13 @@ ICONS = {
              '<circle cx="24" cy="18" r="3.4" fill="{c}"/>',
     "code": '<g fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
             '<rect x="3" y="5" width="38" height="32" rx="5"/><path d="M12 16l-5 5 5 5M32 16l5 5-5 5M25 13l-6 16"/></g>',
+    "fed": '<g stroke="{c}" stroke-width="2" stroke-dasharray="3 3"><line x1="22" y1="13" x2="7" y2="31"/><line x1="22" y1="13" x2="22" y2="31"/><line x1="22" y1="13" x2="37" y2="31"/></g>'
+           '<rect x="13" y="3" width="18" height="11" rx="3" fill="{c}"/>'
+           '<g fill="#0d1117" stroke="{c}" stroke-width="2.2"><rect x="1" y="29" width="12" height="10" rx="2.5"/>'
+           '<rect x="16" y="29" width="12" height="10" rx="2.5"/><rect x="31" y="29" width="12" height="10" rx="2.5"/></g>',
+    "dice": '<rect x="4" y="4" width="34" height="34" rx="8" fill="none" stroke="{c}" stroke-width="2.4"/>'
+            '<g fill="{c}"><circle cx="13" cy="13" r="3"/><circle cx="29" cy="13" r="3"/><circle cx="21" cy="21" r="3"/>'
+            '<circle cx="13" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></g>',
 }
 
 
