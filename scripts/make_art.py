@@ -7,11 +7,12 @@ Needs fontTools (pip install fonttools) and the Windows fonts named in theme.py.
 Edit the PROJECTS / STACK lists below, run it again, and commit the new SVGs.
 """
 
+import base64
 import random
 from pathlib import Path
 
 from outline import Font
-from theme import AMBER, AMBER_SOFT, BG, BORDER, DIM, FONT_DISPLAY, FONT_MONO, MUTED, PANEL, TEXT
+from theme import ACCENT, ACCENT_DEEP, ACCENT_SOFT, BG, BORDER, DIM, FONT_DISPLAY, FONT_MONO, MUTED, PANEL, TEXT
 
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
@@ -23,96 +24,73 @@ MONO_BOLD = Font(FONT_MONO, wght=600)
 
 TAGLINE = "> building models that see, and apps that explain them"
 
+# The four projects that show the most, each with a real picture from the project.
+FEATURED = [
+    {
+        "file": "feat_patchvesselnet.svg", "preview": "patchvesselnet.jpg", "live": True,
+        "title": "PatchVesselNet", "kind": "MEDICAL IMAGING · PAPER",
+        "text": "Shows where in the retina diabetic retinopathy is suspected. A vessel-aware "
+                "patch network turns a fundus photo into a heatmap a doctor can read.",
+        "metrics": [("Paper", "co-author"), ("0.72 M", "parameters"), ("64×64", "patch heatmap")],
+        "tags": ["PyTorch", "Medical imaging", "Explainability"],
+    },
+    {
+        "file": "feat_fedkg.svg", "preview": "fedkg.jpg", "live": False,
+        "title": "FedKG-Maint", "kind": "FEDERATED LEARNING",
+        "text": "Factories train one maintenance model without sharing raw data: federated "
+                "learning, differential privacy, a knowledge graph per factory and a Mamba RUL model.",
+        "metrics": [("10.3", "best RMSE, C-MAPSS"), ("DP-SGD", "privacy, ε about 2"), ("43", "tests passing")],
+        "tags": ["Federated learning", "Mamba", "Streamlit"],
+    },
+    {
+        "file": "feat_arabic_asr.svg", "preview": "arabic_asr.jpg", "live": True,
+        "title": "Arabic ASR", "kind": "SPEECH RECOGNITION",
+        "text": "Arabic speech to text, trained from scratch: CNN + BiLSTM + CTC with beam "
+                "search and a character language model. Try the predictions on its page.",
+        "metrics": [("41.7%", "test WER"), ("107K", "clips"), ("36.9 M", "parameters")],
+        "tags": ["PyTorch", "CTC", "librosa"],
+    },
+    {
+        "file": "feat_dice.svg", "preview": "dice.jpg", "live": True,
+        "title": "Smart Dice Board", "kind": "REINFORCEMENT LEARNING",
+        "text": "A 3D snakes-and-ladders game whose robot learned to play. Q-Learning, SARSA, "
+                "DQN, PPO and A2C compared, and trained live in the browser.",
+        "metrics": [("5", "RL algorithms"), ("74%", "unseen boards won"), ("6", "game worlds")],
+        "tags": ["Reinforcement learning", "Gymnasium", "three.js"],
+    },
+]
+
+# The rest, as compact cards. "stat" is the one number that sums each up.
 PROJECTS = [
     {
-        "file": "card_patchvesselnet.svg",
-        "icon": "eye",
-        "title": "PatchVesselNet",
-        "text": "Where in the retina is the disease? A vessel-aware patch network that turns "
-                "fundus photos into diabetic-retinopathy heatmaps. Paper + project page.",
-        "tags": ["PyTorch", "Medical imaging", "Paper"],
-        "lang": "Jupyter",
-    },
-    {
-        "file": "card_asgf.svg",
-        "icon": "field",
-        "title": "asgf",
-        "text": "An optimizer that keeps neural networks inside their constraints while they "
-                "train. 57x lower constraint violation than Adam over 10 seeds. Paper + code.",
+        "file": "card_asgf.svg", "icon": "field", "title": "asgf", "stat": "57× fewer violations",
+        "text": "An optimizer that keeps neural networks inside their constraints while they train. Paper + code.",
         "tags": ["PyTorch", "Optimization", "Paper"],
-        "lang": "Python",
     },
     {
-        "file": "card_fedkg.svg",
-        "icon": "fed",
-        "title": "fedkg-maint",
-        "text": "Factories train one maintenance model without sharing raw data: federated "
-                "learning, DP-SGD, local knowledge graphs and a DAP-Mamba RUL model.",
-        "tags": ["Federated", "Mamba", "Streamlit"],
-        "lang": "Python",
+        "file": "card_mini_gpt.svg", "icon": "code", "title": "mini-gpt-codegen", "stat": "5.27 M params",
+        "text": "A GPT written from scratch, with its own BPE tokenizer, learning to write Python from English.",
+        "tags": ["Transformer", "BPE", "live page"],
     },
     {
-        "file": "card_dice.svg",
-        "icon": "dice",
-        "title": "smart-dice-board",
-        "text": "A 3D snakes-and-ladders game whose robot learned to play. Q-Learning, "
-                "SARSA, DQN, PPO and A2C compared, and trained live in the browser.",
-        "tags": ["RL", "Gymnasium", "three.js"],
-        "lang": "JavaScript",
-    },
-    {
-        "file": "card_arabic_asr.svg",
-        "icon": "wave",
-        "title": "arabic-asr",
-        "text": "Arabic speech to text, trained from scratch on 107K clips. CNN + BiLSTM + CTC "
-                "with beam search and a character LM, down to 41.7% test WER.",
-        "tags": ["PyTorch", "CTC", "librosa"],
-        "lang": "Python",
-    },
-    {
-        "file": "card_mini_gpt.svg",
-        "icon": "code",
-        "title": "mini-gpt-codegen",
-        "text": "A 5M-parameter GPT written from scratch: its own BPE tokenizer, causal "
-                "attention and training loop, learning to write Python from English.",
-        "tags": ["Transformer", "BPE", "from scratch"],
-        "lang": "Jupyter",
-    },
-    {
-        "file": "card_signsense.svg",
-        "icon": "octagon",
-        "title": "SignSense",
-        "text": "Traffic-sign recognition on GTSRB. A custom CNN and MobileNetV2 "
-                "ensemble at 99.14% test accuracy, with Grad-CAM and a live Flask app.",
+        "file": "card_signsense.svg", "icon": "octagon", "title": "SignSense", "stat": "99.14% accuracy",
+        "text": "Traffic-sign recognition: a CNN + MobileNetV2 ensemble with Grad-CAM and a Flask app.",
         "tags": ["PyTorch", "Flask", "Grad-CAM"],
-        "lang": "Python",
     },
     {
-        "file": "card_elliptic.svg",
-        "icon": "graph",
-        "title": "elliptic-fraud-gnn",
-        "text": "Do graph neural networks beat a Random Forest at spotting illicit "
-                "Bitcoin transactions? GCN, GraphSAGE and GAT under a strict temporal split.",
-        "tags": ["PyTorch Geometric", "GNN", "scikit-learn"],
-        "lang": "Python",
+        "file": "card_elliptic.svg", "icon": "graph", "title": "elliptic-fraud-gnn", "stat": "PR-AUC 0.784",
+        "text": "Do graph networks beat a Random Forest at spotting illicit Bitcoin transactions?",
+        "tags": ["PyG", "GNN", "scikit-learn"],
     },
     {
-        "file": "card_library.svg",
-        "icon": "book",
-        "title": "library",
-        "text": "A personal library manager dressed as an old Victorian library. "
-                "Walk into the hall, open the catalogue and turn its pages.",
-        "tags": ["Tkinter", "OOP", "CSV"],
-        "lang": "Python",
+        "file": "card_library.svg", "icon": "book", "title": "library", "stat": "Tkinter app",
+        "text": "A personal library manager dressed as an old Victorian library, with turning pages.",
+        "tags": ["Python", "Tkinter", "OOP"],
     },
     {
-        "file": "card_ecommerce.svg",
-        "icon": "bag",
-        "title": "e-commerce",
-        "text": "An online shop's back end in SQL Server: customers, products, orders "
-                "and order items with soft deletes, plus the site's front-end.",
-        "tags": ["SQL Server", "T-SQL", "Databases"],
-        "lang": "TSQL",
+        "file": "card_ecommerce.svg", "icon": "bag", "title": "e-commerce", "stat": "SQL Server",
+        "text": "An online shop's database: customers, products, orders, with soft deletes.",
+        "tags": ["T-SQL", "Databases", "HTML"],
     },
 ]
 
@@ -124,7 +102,7 @@ STACK = [
     ("tools", ["Git", "GitHub", "Docker", "pytest"]),
 ]
 
-SECTIONS = [("01", "about"), ("02", "projects"), ("03", "stack")]
+SECTIONS = [("01", "about"), ("02", "featured"), ("03", "more projects"), ("04", "stack")]
 
 GLOW = ('<filter id="glow" x="-50%" y="-50%" width="200%" height="200%">'
         '<feGaussianBlur stdDeviation="3" result="b"/>'
@@ -158,20 +136,20 @@ def network(x0, y_mid):
         route = [rng.choice(layer) for layer in nodes]
         d = "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in route)
         begin = k * 0.55
-        out.append(f'<path d="{d}" fill="none" stroke="{AMBER}" stroke-width="1.4" opacity="0">'
+        out.append(f'<path d="{d}" fill="none" stroke="{ACCENT}" stroke-width="1.4" opacity="0">'
                    f'<animate attributeName="opacity" values="0;.55;0" dur="2.4s" begin="{begin}s" '
                    f'repeatCount="indefinite"/></path>')
-        out.append(f'<circle r="3.6" fill="{AMBER_SOFT}" filter="url(#glow)" opacity="0">'
+        out.append(f'<circle r="3.6" fill="{ACCENT_SOFT}" filter="url(#glow)" opacity="0">'
                    f'<animateMotion path="{d}" dur="2.4s" begin="{begin}s" repeatCount="indefinite"/>'
                    f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="2.4s" '
                    f'begin="{begin}s" repeatCount="indefinite"/></circle>')
     for i, layer in enumerate(nodes):
         for j, (x, y) in enumerate(layer):
             lit = i == len(nodes) - 1 and j == 0
-            stroke = AMBER if lit else DIM
+            stroke = ACCENT if lit else DIM
             out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="{BG}" stroke="{stroke}" stroke-width="1.6"/>')
             if lit:
-                out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="{AMBER}">'
+                out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="3" fill="{ACCENT}">'
                            f'<animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></circle>')
     return "".join(out), nodes
 
@@ -180,25 +158,29 @@ def banner():
     w, h = 1200, 380
     body = [f"<defs>{GLOW}"
             f'<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">'
-            f'<circle cx="2" cy="2" r="1" fill="{BORDER}"/></pattern></defs>',
+            f'<circle cx="2" cy="2" r="1" fill="{BORDER}"/></pattern>'
+            f'<radialGradient id="aura" cx=".72" cy=".45" r=".55">'
+            f'<stop offset="0" stop-color="{ACCENT}" stop-opacity=".22"/>'
+            f'<stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>',
             f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="{BG}" stroke="{BORDER}"/>',
-            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#dots)" opacity=".55"/>']
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#dots)" opacity=".55"/>',
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#aura)"/>']
 
     # prompt line
     x = 64
     part = "~/nadda2005"
-    body.append(f'<path d="{MONO.path(part, x, 86, 18)}" fill="{AMBER}"/>')
+    body.append(f'<path d="{MONO.path(part, x, 86, 18)}" fill="{ACCENT}"/>')
     body.append(f'<path d="{MONO.path(" $ whoami", x + MONO.width(part, 18), 86, 18)}" fill="{MUTED}"/>')
 
     # name
     name_w = DISPLAY_BOLD.width("NADA", 150, 8)
     body.append(f'<path d="{DISPLAY_BOLD.path("NADA", x - 6, 222, 150, 8)}" fill="{TEXT}" opacity="0">'
                 f'<animate attributeName="opacity" from="0" to="1" dur=".7s" begin=".1s" fill="freeze"/></path>')
-    body.append(f'<rect x="{x}" y="240" width="0" height="5" rx="2.5" fill="{AMBER}">'
+    body.append(f'<rect x="{x}" y="240" width="0" height="5" rx="2.5" fill="{ACCENT}">'
                 f'<animate attributeName="width" from="0" to="{name_w - 6:.0f}" dur=".9s" begin=".4s" '
                 f'calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1" fill="freeze"/></rect>')
 
-    body.append(f'<path d="{MONO_BOLD.path("AI ENGINEERING STUDENT", x, 284, 19, 5)}" fill="{AMBER}"/>')
+    body.append(f'<path d="{MONO_BOLD.path("AI ENGINEERING STUDENT", x, 284, 19, 5)}" fill="{ACCENT}"/>')
 
     # typed tagline
     size, y = 19, 326
@@ -212,7 +194,7 @@ def banner():
                 f'<animate attributeName="width" values="{values}" keyTimes="{times}" calcMode="discrete" '
                 f'dur="{dur:.2f}s" begin="{start}s" fill="freeze"/></rect></clipPath>')
     body.append(f'<path d="{MONO.path(TAGLINE, x, y, size)}" fill="{MUTED}" clip-path="url(#type)"/>')
-    body.append(f'<rect x="{x + 2}" y="{y - 17}" width="10" height="21" fill="{AMBER}">'
+    body.append(f'<rect x="{x + 2}" y="{y - 17}" width="10" height="21" fill="{ACCENT}">'
                 f'<animate attributeName="x" values="{cur}" keyTimes="{times}" calcMode="discrete" '
                 f'dur="{dur:.2f}s" begin="{start}s" fill="freeze"/>'
                 f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.05s" '
@@ -230,7 +212,7 @@ def banner():
 def section(num, title):
     w, h = 1200, 64
     x = 4
-    body = [f'<path d="{MONO_BOLD.path(num, x, 42, 20)}" fill="{AMBER}"/>']
+    body = [f'<path d="{MONO_BOLD.path(num, x, 42, 20)}" fill="{ACCENT}"/>']
     x += MONO_BOLD.width(num, 20) + 18
     body.append(f'<rect x="{x}" y="22" width="2" height="26" fill="{BORDER}"/>')
     x += 20
@@ -238,8 +220,8 @@ def section(num, title):
     body.append(f'<path d="{DISPLAY_SEMI.path(label, x, 44, 28, 4)}" fill="{TEXT}"/>')
     x += DISPLAY_SEMI.width(label, 28, 4) + 24
     body.append(f'<rect x="{x:.0f}" y="34" width="{w - x - 4:.0f}" height="1" fill="{BORDER}"/>')
-    body.append(f'<circle cx="{w - 6}" cy="34.5" r="3.5" fill="{AMBER}"/>')
-    save(f"title_{title}.svg", svg(w, h, "".join(body), title))
+    body.append(f'<circle cx="{w - 6}" cy="34.5" r="3.5" fill="{ACCENT}"/>')
+    save(f"title_{title.replace(' ', '_')}.svg", svg(w, h, "".join(body), title))
 
 
 # ----------------------------------------------------------------- project cards
@@ -277,26 +259,83 @@ ICONS = {
 }
 
 
-def card(p):
-    w, h = 580, 236
-    body = [f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{PANEL}" stroke="{BORDER}"/>',
-            f'<g transform="translate(28 28)">{ICONS[p["icon"]].format(c=AMBER)}</g>',
-            f'<path d="{DISPLAY_SEMI.path(p["title"], 88, 59, 27)}" fill="{TEXT}"/>',
-            f'<path d="M{w - 46} 40 l14 -14 M{w - 44} 26 h12 v12" fill="none" stroke="{MUTED}" '
-            f'stroke-width="2" stroke-linecap="round"/>']
-    y = 108
-    for line in DISPLAY.wrap(p["text"], 17, w - 56):
-        body.append(f'<path d="{DISPLAY.path(line, 28, y, 17)}" fill="{MUTED}"/>')
-        y += 25
-    x = 28
+PREVIEWS = Path(__file__).resolve().parent / "previews"
+
+
+def pill(x, y, text, size, solid=False):
+    tw = MONO.width(text, size)
+    w = tw + 2 * round(size * .9)
+    fill = ACCENT_DEEP if solid else "none"
+    stroke = ACCENT_DEEP if solid else BORDER
+    out = (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{size * 2.15:.0f}" rx="{size * 1.07:.0f}" '
+           f'fill="{fill}" stroke="{stroke}"/>'
+           f'<path d="{MONO.path(text, x + w / 2, y + size * 1.45, size, anchor="middle")}" '
+           f'fill="{TEXT if solid else ACCENT_SOFT}"/>')
+    return out, w
+
+
+def featured(p, n):
+    w, h = 1200, 372
+    iw, ih, pad = 520, 324, 24
+    img = base64.b64encode((PREVIEWS / p["preview"]).read_bytes()).decode()
+    body = [f'<defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">'
+            f'<stop offset="0" stop-color="{ACCENT}" stop-opacity=".18"/>'
+            f'<stop offset=".55" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>'
+            f'<clipPath id="pic"><rect x="{pad}" y="{pad}" width="{iw}" height="{ih}" rx="12"/></clipPath></defs>',
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="{PANEL}" stroke="{BORDER}"/>',
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="18" fill="url(#edge)"/>',
+            f'<image href="data:image/jpeg;base64,{img}" x="{pad}" y="{pad}" width="{iw}" height="{ih}" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#pic)"/>',
+            f'<rect x="{pad}" y="{pad}" width="{iw}" height="{ih}" rx="12" fill="none" stroke="{BORDER}"/>']
+    x = pad + iw + 40
+    right = w - 36
+    label = f"0{n}  /  " + p["kind"]
+    body.append(f'<path d="{MONO_BOLD.path(label, x, 62, 14, 3)}" fill="{ACCENT}"/>')
+    if p["live"]:
+        tw = MONO.width("live demo", 13)
+        lx = right - tw - 34
+        body.append(f'<rect x="{lx:.0f}" y="42" width="{tw + 34:.0f}" height="28" rx="14" fill="{ACCENT_DEEP}"/>')
+        body.append(f'<circle cx="{lx + 14:.0f}" cy="56" r="4" fill="{ACCENT_SOFT}">'
+                    f'<animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>')
+        body.append(f'<path d="{MONO.path("live demo", lx + 24, 61, 13)}" fill="{TEXT}"/>')
+    body.append(f'<path d="{DISPLAY_BOLD.path(p["title"], x - 2, 112, 40)}" fill="{TEXT}"/>')
+    y = 150
+    for line in DISPLAY.wrap(p["text"], 18, right - x):
+        body.append(f'<path d="{DISPLAY.path(line, x, y, 18)}" fill="{MUTED}"/>')
+        y += 26
+    tile_w = (right - x - 2 * 12) / 3
+    for k, (big, label) in enumerate(p["metrics"]):
+        tx = x + k * (tile_w + 12)
+        body.append(f'<rect x="{tx:.0f}" y="240" width="{tile_w:.0f}" height="70" rx="10" fill="{BG}" stroke="{BORDER}"/>')
+        body.append(f'<path d="{DISPLAY_BOLD.path(big, tx + 16, 275, 24)}" fill="{ACCENT_SOFT}"/>')
+        body.append(f'<path d="{MONO.path(label, tx + 16, 297, 11.5)}" fill="{MUTED}"/>')
+    tx = x
     for tag in p["tags"]:
-        tw = MONO.width(tag, 13)
-        body.append(f'<rect x="{x}" y="186" width="{tw + 22:.0f}" height="28" rx="14" fill="none" stroke="{BORDER}"/>')
-        body.append(f'<path d="{MONO.path(tag, x + 11, 205, 13)}" fill="{AMBER_SOFT}"/>')
-        x += tw + 32
-    lang_x = w - 28 - MONO.width(p["lang"], 13)
-    body.append(f'<circle cx="{lang_x - 12:.0f}" cy="200" r="5" fill="{AMBER}"/>')
-    body.append(f'<path d="{MONO.path(p["lang"], lang_x, 205, 13)}" fill="{MUTED}"/>')
+        out, pw = pill(tx, 324, tag, 12)
+        body.append(out)
+        tx += pw + 8
+    save(p["file"], svg(w, h, "".join(body), p["title"]))
+
+
+def card(p):
+    w, h = 580, 196
+    body = [f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="14" fill="{PANEL}" stroke="{BORDER}"/>',
+            f'<rect x="1" y="22" width="3" height="40" rx="1.5" fill="{ACCENT}"/>',
+            f'<g transform="translate(26 22) scale(.82)">{ICONS[p["icon"]].format(c=ACCENT)}</g>',
+            f'<path d="{DISPLAY_SEMI.path(p["title"], 72, 50, 23)}" fill="{TEXT}"/>']
+    tw = MONO.width(p["stat"], 12.5)
+    body.append(f'<rect x="{w - 26 - tw - 24:.0f}" y="28" width="{tw + 24:.0f}" height="28" rx="14" '
+                f'fill="{ACCENT}" fill-opacity=".14" stroke="{ACCENT}" stroke-opacity=".5"/>')
+    body.append(f'<path d="{MONO.path(p["stat"], w - 26 - tw - 12, 47, 12.5)}" fill="{ACCENT_SOFT}"/>')
+    y = 96
+    for line in DISPLAY.wrap(p["text"], 16, w - 52)[:2]:
+        body.append(f'<path d="{DISPLAY.path(line, 26, y, 16)}" fill="{MUTED}"/>')
+        y += 23
+    x = 26
+    for tag in p["tags"]:
+        out, pw = pill(x, 146, tag, 12)
+        body.append(out)
+        x += pw + 8
     save(p["file"], svg(w, h, "".join(body), p["title"]))
 
 
@@ -313,7 +352,7 @@ def stack():
             tw = MONO.width(item, 16)
             first = j == 0
             body.append(f'<rect x="{x}" y="{y}" width="{tw + 30:.0f}" height="36" rx="8" '
-                        f'fill="{BG}" stroke="{AMBER if first else BORDER}"/>')
+                        f'fill="{BG}" stroke="{ACCENT if first else BORDER}"/>')
             body.append(f'<path d="{MONO.path(item, x + 15, y + 24, 16)}" fill="{TEXT if first else MUTED}"/>')
             x += tw + 42
         if i < len(STACK) - 1:
@@ -331,10 +370,10 @@ def footer():
             f'<rect x="0" y="34" width="{left:.0f}" height="1" fill="{BORDER}"/>',
             f'<rect x="{right:.0f}" y="34" width="{w - right:.0f}" height="1" fill="{BORDER}"/>',
             f'<path d="{MONO.path(text, w / 2, 39, 14, 1, anchor="middle")}" fill="{DIM}"/>',
-            f'<circle cy="34.5" r="3" fill="{AMBER_SOFT}" filter="url(#glow)">'
+            f'<circle cy="34.5" r="3" fill="{ACCENT_SOFT}" filter="url(#glow)">'
             f'<animate attributeName="cx" values="0;{left:.0f}" dur="3s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="3s" repeatCount="indefinite"/></circle>',
-            f'<circle cy="34.5" r="3" fill="{AMBER_SOFT}" filter="url(#glow)">'
+            f'<circle cy="34.5" r="3" fill="{ACCENT_SOFT}" filter="url(#glow)">'
             f'<animate attributeName="cx" values="{right:.0f};{w}" dur="3s" begin="1.5s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.9;1" dur="3s" begin="1.5s" repeatCount="indefinite"/></circle>']
     save("footer.svg", svg(w, h, "".join(body), text))
@@ -345,6 +384,8 @@ if __name__ == "__main__":
     banner()
     for num, title in SECTIONS:
         section(num, title)
+    for n, p in enumerate(FEATURED, 1):
+        featured(p, n)
     for p in PROJECTS:
         card(p)
     stack()

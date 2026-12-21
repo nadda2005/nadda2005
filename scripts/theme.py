@@ -4,19 +4,20 @@ Change a colour here, re-run the scripts, and the whole profile follows.
 """
 
 BG = "#0d1117"        # same as GitHub dark mode, so the cards sit flush on the page
-PANEL = "#161b22"
-BORDER = "#30363d"
+PANEL = "#15121f"      # dark, with a little violet in it
+BORDER = "#2e2840"
 TEXT = "#e6edf3"
 MUTED = "#8b949e"
 DIM = "#484f58"
-AMBER = "#f5a524"     # the accent: a signal light
-AMBER_SOFT = "#ffd27a"
+ACCENT = "#a371f7"    # the accent: GitHub purple
+ACCENT_SOFT = "#d2a8ff"
+ACCENT_DEEP = "#6e40c9"
 
 # heat-map shades, from "no activity" to "a lot"
-HEAT = ["#1c2128", "#4a3710", "#8a6212", "#c98a12", "#f5a524"]
+HEAT = ["#1c2128", "#2e1f52", "#4c2f8f", "#7a4fd6", "#a371f7"]
 
 # language colours, in order of how much code each language has
-LANG = ["#f5a524", "#e5534b", "#58a6ff", "#3fb950", "#bc8cff", "#8b949e"]
+LANG = ["#a371f7", "#e5534b", "#58a6ff", "#3fb950", "#bc8cff", "#8b949e"]
 
 MONO_STACK = "'Cascadia Mono','SF Mono',Consolas,'Liberation Mono',Menlo,monospace"
 
