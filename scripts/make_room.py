@@ -17,7 +17,6 @@ NIGHT = dict(
 CSS = """
 .let{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{transform:translateY(-46px) rotate(-8deg);opacity:0}}
-.sub{animation:fade .8s 1.1s both}@keyframes fade{from{opacity:0}}
 .tw{animation:tw 3.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:1}to{opacity:.35}}
 .shoot{animation:shoot 11s 3s linear infinite;opacity:0}
 @keyframes shoot{0%{transform:translate(0,0);opacity:0}1%{opacity:1}6%{transform:translate(-150px,70px);opacity:0}100%{opacity:0}}
@@ -33,7 +32,6 @@ CSS = """
 .prog{transform-origin:0 50%;animation:prog 16s linear infinite}@keyframes prog{0%,14%{transform:scaleX(0);opacity:1}82%,94%{transform:scaleX(1);opacity:1}98%,99%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
 .disc{transform-origin:center;animation:disc 3.4s linear infinite}@keyframes disc{to{transform:rotate(360deg)}}
 .note{animation:note 4.8s ease-out infinite}@keyframes note{0%{transform:translate(0,14px) rotate(-8deg);opacity:0}25%{opacity:.9}100%{transform:translate(-12px,-66px) rotate(12deg);opacity:0}}
-.pul{transform-origin:center;animation:pul 1.8s ease-in-out infinite}@keyframes pul{50%{transform:scale(1.45)}}
 .vine{transform-origin:50% 0;animation:vine 5s ease-in-out infinite alternate}@keyframes vine{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 """ + typed("ln", 3, .5, 16, "translateY(5px)")
 
@@ -101,17 +99,66 @@ def monitor(c):
     return "".join(o)
 
 
+NODES = [(964, 106), (1008, 90), (1062, 110), (1120, 94), (974, 160), (1034, 152), (1088, 164), (1128, 142)]
+EDGES = [(0, 1), (0, 4), (1, 2), (1, 5), (4, 5), (5, 2), (2, 3), (5, 6), (3, 7), (6, 7)]
+LEVEL = [0, 1, 2, 3, 1, 2, 3, 4]   # steps from the first node
+GNN_LOOP, HOP = 8, 14              # seconds per run, and the share (%) one message step takes
+
+
+def gnn_css():
+    """Messages leave each node in turn; a node lights up when they arrive."""
+    css = ""
+    for i, (a, b) in enumerate(EDGES):
+        t = 4 + LEVEL[a] * HOP
+        dx, dy = NODES[b][0] - NODES[a][0], NODES[b][1] - NODES[a][1]
+        css += (f".m{i}{{opacity:0;animation:m{i} {GNN_LOOP}s linear infinite}}@keyframes m{i}{{0%,{t}%{{transform:none;opacity:0}}{t+1}%{{opacity:1}}"
+                f"{t+HOP-1}%{{opacity:1}}{t+HOP}%,100%{{transform:translate({dx}px,{dy}px);opacity:0}}}}\n")
+    for lv in range(5):
+        t = 3 + lv * HOP
+        css += (f".n{lv}{{transform-origin:center;animation:n{lv} {GNN_LOOP}s ease-out infinite}}@keyframes n{lv}{{0%,{t}%{{opacity:0;transform:scale(.4)}}"
+                f"{t+3}%{{opacity:1;transform:scale(1.35)}}{t+8}%,90%{{opacity:1;transform:none}}97%,100%{{opacity:0;transform:none}}}}\n")
+    return css
+
+
 def board(c):
-    n = [(960, 104), (1006, 88), (1060, 110), (1112, 92), (978, 160), (1032, 152), (1088, 166), (1128, 144)]
-    e = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (5, 2), (5, 6), (6, 7), (3, 7), (1, 5)]
+    """The string board, running as a small graph neural network."""
     o = [f'<rect x="936" y="66" width="216" height="126" rx="4" fill="{c["wood"]}"/><rect x="944" y="74" width="200" height="110" fill="{c["cork"]}"/>']
-    for a, b in e:
-        o.append(f'<path d="M{n[a][0]} {n[a][1]}L{n[b][0]} {n[b][1]}" stroke="#d8332f" stroke-width="2.4"/>')
-    for i, (x, y) in enumerate(n):
-        bad, pul = i in (2, 6), 'class="pul"'
-        o.append(f'<rect x="{x-11}" y="{y-10}" width="22" height="22" fill="{"#ffd9d2" if bad else "#fff6e2"}" transform="rotate({(i*37)%13-6} {x} {y})"/>'
-                 f'<circle {pul if bad else ""} cx="{x}" cy="{y}" r="5" fill="{"#d8332f" if bad else "#2f7f8f"}"/>')
+    for a, b in EDGES:
+        o.append(f'<path d="M{NODES[a][0]} {NODES[a][1]}L{NODES[b][0]} {NODES[b][1]}" stroke="#d8332f" stroke-width="2.4"/>')
+    for i, (x, y) in enumerate(NODES):
+        o.append(f'<rect x="{x-11}" y="{y-11}" width="22" height="22" fill="#fff6e2" transform="rotate({(i*37)%13-6} {x} {y})"/>')
+    for i, (a, _) in enumerate(EDGES):
+        o.append(f'<g class="m{i}"><circle cx="{NODES[a][0]}" cy="{NODES[a][1]}" r="8" fill="#ffd479" opacity=".4"/><circle cx="{NODES[a][0]}" cy="{NODES[a][1]}" r="4" fill="#fff3c0"/></g>')
+    for i, (x, y) in enumerate(NODES):
+        lit = "#d8332f" if i in (2, 6) else "#2f9fa8"
+        o.append(f'<circle cx="{x}" cy="{y}" r="5.500" fill="#8d7a66"/>'
+                 f'<g class="n{LEVEL[i]}"><circle cx="{x}" cy="{y}" r="11" fill="{lit}" opacity=".3"/><circle cx="{x}" cy="{y}" r="6.500" fill="{lit}"/></g>')
     return "".join(o)
+
+
+ROLE, ROLE_LOOP = "AI engineering student", 14
+
+
+def role_css():
+    """Type the line one letter at a time, hold it, then start again."""
+    step, first, css = .8, 6, ""
+    adv = [0] + SANS.advances(ROLE, 32)
+    caret = "0%{transform:none}"
+    for i in range(len(ROLE)):
+        t = first + i * step
+        css += f".r{i}{{animation:r{i} {ROLE_LOOP}s step-end infinite}}@keyframes r{i}{{0%{{opacity:0}}{t:.1f}%{{opacity:1}}97%{{opacity:0}}}}\n"
+        caret += f"{t:.1f}%{{transform:translateX({adv[i+1]:.1f}px)}}"
+    return css + (f".caret{{animation:caret {ROLE_LOOP}s step-end infinite}}@keyframes caret{{{caret}97%{{transform:none}}}}\n"
+                  f"@media (prefers-reduced-motion:reduce){{.caret{{opacity:0}}}}\n")
+
+
+def role(c):
+    x, y, o = 66, 334, []
+    for i, ch in enumerate(ROLE):
+        if ch != " ":
+            o.append(f'<g class="r{i}">{text(SANS, ch, x, y, 32, c["sub"])}</g>')
+        x += SANS.width(ch, 32)
+    return "".join(o) + f'<g class="caret"><rect class="cur" x="70" y="308" width="3.500" height="32" fill="{c["bulb"]}"/></g>'
 
 
 def shelf(c):
@@ -218,7 +265,7 @@ def room(name, c):
             b.append(f'<g class="let" style="animation-delay:{i*.07:.2f}s">{text(SLAB, ch, x, y, 112, c["name"])}</g>')
             x += SLAB.width(ch, 112) - 1
             i += 1
-    b.append(f'<g class="sub">{text(SANS, "AI engineering student", 66, 334, 32, c["sub"])}</g>')
+    b.append(role(c))
     b.append(f'<rect y="{TABLE}" width="{W}" height="{H-TABLE}" fill="{c["cloth"]}"/>')
     b += [f'<path d="M{600+(x-600)*.86:.0f} {TABLE}L{x} {H-26}h50L{600+(x+50-600)*.86:.0f} {TABLE}z" fill="{c["cloth2"]}"/>' for x in range(-140, 1340, 100)]
     b.append(f'<rect y="{H-26}" width="{W}" height="26" fill="{c["drop"]}"/><rect y="{H-29}" width="{W}" height="4" fill="#fff" opacity=".2"/>')
@@ -229,7 +276,7 @@ def room(name, c):
             '<radialGradient id="halo"><stop stop-color="#ffcf6b" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>'
             '<radialGradient id="lamp" cx=".5" cy="0" r=".75"><stop stop-color="#ffb454" stop-opacity=".34"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>'
 f'<radialGradient id="warm"><stop stop-color="#ffc766" stop-opacity=".62"/><stop offset="1" stop-color="#ffc766" stop-opacity="0"/></radialGradient>')
-    save(name, W, H, "Nada Essam, AI engineering student. A cosy room with a notebook training on the wall, a record playing and coffee on the table.", CSS, "".join(b), defs)
+    save(name, W, H, "Nada Essam, AI engineering student. A cosy room with a notebook training on the wall, a record playing and coffee on the table.", CSS + gnn_css() + role_css(), "".join(b), defs)
 
 
 if __name__ == "__main__":
